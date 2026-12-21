@@ -15,3 +15,7 @@ npm-debug.log*
 # Redigeerder
 .vscode/
 .idea/
+
+frontend/.vite/
+*.bak*
+node_modules/
