@@ -233,10 +233,14 @@ export default function SkepProjek({
       // weergawe gaan die logo as 'n datastring saam; die
       // bankbewys se oplaai na Storage kom in die volgende stap.
       if (logoRef.current?.files?.[0]) {
-        logoUrl = await leesLêer(logoRef.current.files[0], 400);
+        const data = await leesLêer(logoRef.current.files[0], 5000);
+        const uitslag = await api.laaiOp('logo', data);
+        logoUrl = uitslag.pad;
       }
       if (bewysRef.current?.files?.[0]) {
-        bankBewysUrl = bewysRef.current.files[0].name;
+        const data = await leesLêer(bewysRef.current.files[0], 5000);
+        const uitslag = await api.laaiOp('bankbewys', data);
+        bankBewysUrl = uitslag.pad;
       }
 
       const data = {

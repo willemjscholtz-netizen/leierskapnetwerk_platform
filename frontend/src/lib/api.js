@@ -45,4 +45,6 @@ export const api = {
   soekGebruikers: (soek) =>
     versoek('GET', `/api/projekte/gebruikers?soek=${encodeURIComponent(soek)}`),
   skepProjek: (data) => versoek('POST', '/api/projekte', data),
+  laaiOp: (soort, data) =>
+    versoek('POST', '/api/projekte/oplaai', { soort, data }),
 };
