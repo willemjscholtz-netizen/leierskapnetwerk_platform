@@ -3,6 +3,7 @@ import Landing from './pages/Landing';
 import VoltooiProfiel from './pages/VoltooiProfiel';
 import Tuisblad from './pages/Tuisblad';
 import Profiel from './pages/Profiel';
+import Projekte from './pages/Projekte';
 import { api } from './lib/api';
 
 // Watter skerm is oop. Dit is genoeg vir 'n app van hierdie
@@ -11,6 +12,7 @@ import { api } from './lib/api';
 const SKERM = {
   TUIS: 'tuis',
   PROFIEL: 'profiel',
+  PROJEKTE: 'projekte',
 };
 
 export default function App() {
@@ -92,9 +94,23 @@ export default function App() {
     );
   }
 
+  // --- Die Projekte-skerm --------------------------------------
+  if (skerm === SKERM.PROJEKTE) {
+    return (
+      <Projekte
+        gebruiker={gebruiker}
+        opTuis={() => setSkerm(SKERM.TUIS)}
+        opProfiel={() => setSkerm(SKERM.PROFIEL)}
+        opUitteken={tekenUit}
+      />
+    );
+  }
+
   // --- Alles reg -----------------------------------------------
   return (
     <Tuisblad
+      skerm={skerm}
+      opGaan={(na) => setSkerm(na)}
       gebruiker={gebruiker}
       opProfiel={() => setSkerm(SKERM.PROFIEL)}
       opUitteken={tekenUit}

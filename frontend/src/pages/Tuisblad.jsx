@@ -1,5 +1,6 @@
 import Uitleg from '../components/Uitleg';
 import Kopbalk from '../components/Kopbalk';
+import Navigasie from '../components/Navigasie';
 import './Tuisblad.css';
 
 /**
@@ -9,7 +10,13 @@ import './Tuisblad.css';
  * leeg - die linkerkant kry later die navigasie en die regter-
  * kant die voorstelle. Die raamwerk staan egter al reg.
  */
-export default function Tuisblad({ gebruiker, opProfiel, opUitteken }) {
+export default function Tuisblad({
+  gebruiker,
+  opProfiel,
+  opUitteken,
+  opGaan,
+  skerm = 'tuis',
+}) {
   return (
     <Uitleg
       header={
@@ -19,12 +26,7 @@ export default function Tuisblad({ gebruiker, opProfiel, opUitteken }) {
           opUitteken={opUitteken}
         />
       }
-      links={
-        <div className="sy-inhoud">
-          <p className="sy-inhoud__titel">Navigasie</p>
-          <p className="sy-inhoud__leeg">Kom binnekort</p>
-        </div>
-      }
+      links={<Navigasie skerm={skerm} opGaan={opGaan} />}
       regs={
         <div className="sy-inhoud">
           <p className="sy-inhoud__titel">Voorstelle</p>

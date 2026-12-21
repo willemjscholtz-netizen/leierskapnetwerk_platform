@@ -1,0 +1,64 @@
+.projekte__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruimte-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--ruimte-5);
+}
+
+.projekte__fout {
+  color: var(--kleur-fout, #b00020);
+  margin-bottom: var(--ruimte-4);
+}
+
+.projekte__lys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-4);
+  max-width: 820px;
+}
+
+.projekte__kaart {
+  display: flex;
+  gap: var(--ruimte-4);
+  padding: var(--ruimte-4);
+  background: var(--kleur-oppervlak);
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius-md, 10px);
+}
+
+.projekte__logo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--kleur-rand);
+}
+
+.projekte__logo--leeg {
+  background: var(--kleur-agtergrond);
+}
+
+.projekte__teks { min-width: 0; }
+
+.projekte__naam {
+  font-size: var(--teks-lg, 1.25rem);
+  margin: 0 0 var(--ruimte-2);
+}
+
+.projekte__opsomming {
+  color: var(--kleur-teks-sag);
+  margin: 0 0 var(--ruimte-2);
+  max-width: 60ch;
+}
+
+.projekte__meta {
+  font-size: var(--teks-xs);
+  color: var(--kleur-teks-broos);
+  margin: 0;
+}

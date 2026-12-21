@@ -12,6 +12,7 @@ const profielRouter = require('./routes/profiel');
 const profielVolledigheidRouter = require('./routes/profiel-volledigheid');
 const profielPrentRouter = require('./routes/profiel-prent');
 const profielVoorkeureRouter = require('./routes/voorkeure');
+const projekteRouter = require('./routes/projekte');
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.use('/api/profiel/volledigheid', profielVolledigheidRouter);
 app.use('/api/profiel/prent', profielPrentRouter);
 app.use('/api/profiel/voorkeure', profielVoorkeureRouter);
 app.use('/api/profiel', profielRouter);
+app.use('/api/projekte', projekteRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

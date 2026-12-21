@@ -38,4 +38,11 @@ export const api = {
   volledigheid: () => versoek('GET', '/api/profiel/volledigheid'),
   stoorPrent: (data) => versoek('PUT', '/api/profiel/prent', { data }),
   verwyderPrent: () => versoek('DELETE', '/api/profiel/prent'),
+
+  // Projekte
+  projekte: () => versoek('GET', '/api/projekte'),
+  projekteKatalogus: () => versoek('GET', '/api/projekte/katalogus'),
+  soekGebruikers: (soek) =>
+    versoek('GET', `/api/projekte/gebruikers?soek=${encodeURIComponent(soek)}`),
+  skepProjek: (data) => versoek('POST', '/api/projekte', data),
 };

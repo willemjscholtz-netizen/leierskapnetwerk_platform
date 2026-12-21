@@ -1,0 +1,227 @@
+.skep {
+  max-width: 720px;
+}
+
+.skep__titel {
+  margin-bottom: var(--ruimte-5);
+}
+
+.skep__fout {
+  padding: var(--ruimte-3) var(--ruimte-4);
+  margin-bottom: var(--ruimte-5);
+  border: 1px solid var(--kleur-fout, #b00020);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--kleur-fout, #b00020);
+}
+
+/* --- Die afdelings ------------------------------------------ */
+
+.skep__afdeling {
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius-md, 10px);
+  padding: var(--ruimte-5);
+  margin-bottom: var(--ruimte-5);
+  background: var(--kleur-oppervlak);
+}
+
+.skep__afdeling-titel {
+  display: block;
+  font-size: var(--teks-lg, 1.2rem);
+  font-weight: 700;
+  margin-bottom: var(--ruimte-4);
+  padding: 0;
+}
+
+/* --- Die karakterteller ------------------------------------- */
+
+.skep__teller {
+  margin-top: var(--ruimte-1, 4px);
+  font-size: var(--teks-xs);
+  color: var(--kleur-teks-broos);
+  text-align: right;
+}
+
+.skep__teller--oor {
+  color: var(--kleur-fout, #b00020);
+  font-weight: 600;
+}
+
+.veld__inset--area {
+  resize: vertical;
+  font: inherit;
+}
+
+.veld__hulp-inlyn {
+  font-weight: 400;
+  color: var(--kleur-teks-broos);
+}
+
+/* --- Die kampioen-soektog ----------------------------------- */
+
+.skep__resultate {
+  list-style: none;
+  margin: var(--ruimte-2) 0 0;
+  padding: 0;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius-sm, 6px);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.skep__resultaat {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--ruimte-3) var(--ruimte-4);
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skep__resultaat:hover,
+.skep__resultaat:focus-visible {
+  background: var(--kleur-agtergrond);
+}
+
+.skep__resultaat-naam { font-weight: 600; }
+
+.skep__resultaat-epos {
+  font-size: var(--teks-xs);
+  color: var(--kleur-teks-broos);
+}
+
+.skep__kampioen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruimte-4);
+  padding: var(--ruimte-3) var(--ruimte-4);
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--kleur-agtergrond);
+}
+
+.skep__kampioen-naam { font-weight: 600; }
+
+.skep__kampioen-uit {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--teks-sm);
+  color: var(--kleur-aksent, currentColor);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Die aan/af-skakelaars ---------------------------------- */
+
+.skep__behoefte {
+  border-top: 1px solid var(--kleur-rand);
+  padding: var(--ruimte-4) 0;
+}
+
+.skep__behoefte:first-of-type { border-top: none; }
+
+.skep__skakelaar {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-3);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Die regte blokkie bly in die dokument - dit word net onsigbaar.
+   position: absolute sonder 'n geposisioneerde ouer laat die
+   fokus na die bladsy se oorsprong spring wanneer die veld weer
+   sigbaar word, en dis wat die skerm laat rondspring het. */
+.skep__skakelaar input {
+  position: static;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  min-width: 0;
+  flex: none;
+}
+
+.skep__skakelaar-spoor {
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--kleur-rand);
+  position: relative;
+  transition: background 120ms ease;
+}
+
+.skep__skakelaar-knop {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 120ms ease;
+}
+
+.skep__skakelaar input:checked + .skep__skakelaar-spoor {
+  background: var(--kleur-aksent, #2e7d32);
+}
+
+.skep__skakelaar input:checked + .skep__skakelaar-spoor .skep__skakelaar-knop {
+  transform: translateX(20px);
+}
+
+.skep__skakelaar input:focus-visible + .skep__skakelaar-spoor {
+  outline: 2px solid var(--kleur-aksent, currentColor);
+  outline-offset: 2px;
+}
+
+/* Die inhoud wat verskyn hou die bladsy se hoogte dieselfde.
+   Sonder 'n min-hoogte spring alles onder dit op en af elke keer
+   as jy 'n skakelaar omgooi, en die fokus verdwyn saam. */
+.skep__behoefte-inhoud {
+  margin-top: var(--ruimte-4);
+  padding-left: var(--ruimte-6);
+  overflow-anchor: none;
+}
+
+/* --- Die tak-keuse ------------------------------------------ */
+
+.skep__tak {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--ruimte-5);
+}
+
+.skep__tak-keuse {
+  display: flex;
+  gap: var(--ruimte-5);
+  margin: var(--ruimte-3) 0;
+  font-size: var(--teks-sm);
+}
+
+.skep__tak-keuse label {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-2);
+  cursor: pointer;
+}
+
+/* --- Die knoppies ------------------------------------------- */
+
+.skep__knoppies {
+  display: flex;
+  gap: var(--ruimte-3);
+  justify-content: flex-end;
+  margin-bottom: var(--ruimte-7, 3rem);
+}
+
+.skep__dorp-soek { margin-top: var(--ruimte-3); }
+
+.skep__resultaat--gekies { background: var(--kleur-agtergrond); font-weight: 600; }
